@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W01 · Prueba del selector</title>
+<style>body{font:16px system-ui}iframe{border:0;width:375px;height:790px;max-width:100%}</style>
+<h1>W01 · Prueba del selector</h1>
+<p id="result" role="status">Cargando la solución…</p>
+<iframe title="Selector en pantalla estrecha" src="../solution/index.html"></iframe>
+<script>
+const report = document.querySelector("#result");
+const frame = document.querySelector("iframe");
+let loads = 0;
+frame.addEventListener("load", () => {
+  try {
+    if (++loads > 1) throw Error("Se recargó la página");
+    const doc = frame.contentDocument;
+    if (!doc) throw Error("Usa un servidor HTTP local");
+    const price = doc.querySelector("#precio");
+    const buttons = doc.querySelectorAll("input");
+    function check(index, value) {
+      if (!buttons[index].checked || price.value !== value ||
+          doc.querySelector("#bag-size").textContent !== buttons[index].value + " g")
+        throw Error("Selección incorrecta para " + value);
+      if (doc.documentElement.scrollWidth > doc.documentElement.clientWidth)
+        throw Error("La ficha se desborda");
+    }
+    check(0, "$6.00");
+    buttons[1].click();
+    check(1, "$11.00");
+    buttons[0].click();
+    check(0, "$6.00");
+    report.textContent = "OK · 250 → 500 → 250 g · $6.00 → $11.00 → $6.00 · sin recarga";
+  } catch (error) {
+    report.textContent = "Error · " + error.message;
+    throw error;
+  }
+});
+</script></html>
