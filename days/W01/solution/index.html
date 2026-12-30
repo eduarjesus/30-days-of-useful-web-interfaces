@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café de Chiriquí · Selector de peso</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><b>OPEN LEARNING LAB</b><span>W01 &nbsp; / &nbsp; Interfaces</span></header>
+  <article>
+    <div class="photo" aria-hidden="true">
+      <div class="bag">
+        <div class="seam"></div>
+        <div class="label">
+          <small>COSECHA · PANAMÁ</small>
+          <div>Chiriquí</div>
+          <svg viewBox="0 0 240 145" fill="none">
+            <circle cx="140" cy="61" r="38" fill="#dd632d"/>
+            <path d="M0 102 55 55 81 65 100 49 122 70 151 55 208 111 240 82V145H0" fill="#7d9769"/>
+            <path d="M0 84Q41 51 105 99T240 79V145H0" fill="#336550"/>
+            <path d="M0 137Q38 82 95 95T180 84 240 54V145H0" fill="#163b32"/>
+            <g stroke="#bbcc8b" stroke-width="1.4">
+              <path d="M0 136Q71 89 123 145M0 124Q65 82 137 145M0 111Q68 76 154 145M0 100Q63 73 168 145"/>
+              <path d="M119 111Q160 79 240 88M133 117Q175 89 240 100M144 123Q187 101 240 112M157 130Q212 110 240 126"/>
+            </g>
+          </svg>
+          <strong id="bag-size">250 g</strong>
+        </div>
+      </div>
+    </div>
+    <section>
+      <span class="eyebrow">CAFÉ EN GRANO &nbsp; / &nbsp; PANAMÁ</span>
+      <h1>Café de <br>Chiriquí</h1>
+      <p>Tueste medio</p>
+      <fieldset>
+        <legend>Elige el peso de tu bolsa</legend>
+        <div class="options">
+          <label><input type="radio" name="peso" value="250" checked>250 g</label>
+          <label><input type="radio" name="peso" value="500">500 g</label>
+        </div>
+      </fieldset>
+      <div class="total">
+        <span>Precio por bolsa <small>USD</small></span>
+        <output id="precio" aria-label="Precio en dólares" aria-live="polite" aria-atomic="true">$6.00</output>
+      </div>
+    </section>
+  </article>
+  <footer><span>Ejemplo con precios ficticios</span><span>Usa Tab y las flechas ← → para cambiar el peso.</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

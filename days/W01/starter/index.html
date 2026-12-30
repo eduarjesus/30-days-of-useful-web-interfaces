@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café de Chiriquí · W01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2ede3;color:#203b30;display:grid;place-items:center;min-height:100vh;font:17px/1.5 system-ui}main{width:min(92vw,480px);padding:clamp(22px,5vw,44px);border:1px solid #cfc8b7;border-radius:20px;background:#fffdf8}small{letter-spacing:.09em;font-weight:bold;color:#91492d}h1{font:normal 42px/1.1 Georgia;margin:.6em 0}fieldset{border:0;padding:0;margin:20px 0}legend{margin-bottom:12px}label{display:inline-block;border:1px solid #bac4b9;padding:12px;border-radius:8px;cursor:pointer}label:has(:checked){background:#e3efdf;border-color:#29482b}input{accent-color:#29482b}output{font:bold 30px Georgia;float:right}footer{font-size:14px;border-top:1px solid #ccc;margin-top:32px;padding-top:15px}
+</style><main>
+<small>W01 · EJERCICIO INICIAL</small><h1>Café de Chiriquí</h1>
+<p>Tueste medio · Café en grano</p>
+<fieldset><legend>Elige el peso de tu bolsa</legend>
+<label><input type="radio" name="peso" value="250" checked> 250 g</label>
+<label><input type="radio" name="peso" value="500"> 500 g</label></fieldset>
+Precio <output id="precio" aria-live="polite">$6.00</output>
+<footer>Reto pendiente · Haz que el precio cambie al elegir 500 g. La bolsa grande cuesta $11.00.</footer></main>
+<script src="app.js"></script></html>
